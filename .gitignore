@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Videos originales pesados (se conservan localmente; el sitio usa copias optimizadas)
+public/proyectos/videojuego-3d/Grabación de pantalla 2026-03-31 205350.mp4
+public/proyectos/videojuego-2d/1021.mp4
+public/proyectos/recorridos-360/Grabación de pantalla 2026-07-23 202745.mp4
+public/proyectos/recorridos-360/Grabación de pantalla 2026-07-23 203128.mp4
+
+# Copia original de la foto; la versión pública está en public/
+Foto_Perfil.jpg
