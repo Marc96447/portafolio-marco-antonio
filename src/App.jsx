@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Code2, Database, FolderOpen, Gamepad2, Menu, Volume2, VolumeX, Wrench, X } from 'lucide-react';
+import { ArrowDown, Code2, Database, Download, FileText, FolderOpen, Gamepad2, Menu, Volume2, VolumeX, Wrench, X } from 'lucide-react';
 import ProjectCard from './components/ProjectCard';
 import ProjectModal from './components/ProjectModal';
 import { projectsData } from './data/projects';
@@ -85,6 +85,7 @@ export default function App() {
           <a href="#sobre-mi" onClick={closeMenu}>Sobre mí</a>
           <a href="#habilidades" onClick={closeMenu}>Habilidades</a>
           <a href="#proyectos" onClick={closeMenu}>Proyectos</a>
+          <a href="#cv" onClick={closeMenu}>CV</a>
         </nav>
         <button className="sound-toggle" onClick={toggleSound} aria-label={soundEnabled ? 'Desactivar sonidos' : 'Activar sonidos'} title={soundEnabled ? 'Sonidos activados' : 'Sonidos desactivados'}>
           {soundEnabled ? <Volume2 /> : <VolumeX />}<span>{soundEnabled ? 'Sonido' : 'Silencio'}</span>
@@ -119,6 +120,20 @@ export default function App() {
               <div className="quick-facts"><span><Code2 /> Desarrollo</span><span><Gamepad2 /> Videojuegos</span><span><FolderOpen /> Arte 3D</span></div>
             </div>
           </div>
+        </section>
+
+        <section id="cv" className="cv-section shell">
+          <motion.div className="cv-card" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="cv-icon"><FileText /></div>
+            <div className="cv-copy">
+              <span className="eyebrow">PERFIL PROFESIONAL</span>
+              <h2>¿Quieres conocer más sobre mi experiencia?</h2>
+              <p>Consulta mi formación, habilidades técnicas y proyectos principales en una versión breve y preparada para reclutamiento.</p>
+            </div>
+            <a className="button primary cv-download" href={assetUrl('/documentos/CV_Marco_Antonio_Ruvalcaba.pdf')} download="CV_Marco_Antonio_Ruvalcaba.pdf">
+              <Download size={18} /> Descargar mi CV
+            </a>
+          </motion.div>
         </section>
 
         <div id="habilidades">
