@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Image as ImageIcon, X } from 'lucide-react';
+import { assetUrl } from '../utils/assets';
 
 export default function ProjectModal({ project, onClose }) {
   const [active, setActive] = useState(0);
@@ -16,7 +17,7 @@ export default function ProjectModal({ project, onClose }) {
     <motion.div className="modal-panel" initial={{ opacity: 0, scale: .94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .96 }}>
       <button className="modal-close" onClick={onClose} aria-label="Cerrar"><X /></button>
       <div className="modal-media" style={{ '--project-color': project.color }}>
-        {isVideo ? <video key={current} src={current} controls playsInline preload="metadata" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : <img src={current} alt={`${project.title}, elemento ${active + 1}`} onError={(e) => e.currentTarget.classList.add('missing')} />}
+        {isVideo ? <video key={current} src={assetUrl(current)} controls playsInline preload="metadata" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : <img src={assetUrl(current)} alt={`${project.title}, elemento ${active + 1}`} onError={(e) => e.currentTarget.classList.add('missing')} />}
         <div className="missing-media"><ImageIcon /><strong>Agrega aquí tu {isVideo ? 'video' : 'imagen'}</strong><span>{current}</span></div>
         {project.media.length > 1 && <><button className="media-nav previous" onClick={() => move(-1)}><ChevronLeft /></button><button className="media-nav next" onClick={() => move(1)}><ChevronRight /></button></>}
         <span className="media-position">{active + 1} / {project.media.length}</span>

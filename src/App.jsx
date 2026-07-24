@@ -4,6 +4,7 @@ import { ArrowDown, Code2, Database, FolderOpen, Gamepad2, Menu, Volume2, Volume
 import ProjectCard from './components/ProjectCard';
 import ProjectModal from './components/ProjectModal';
 import { projectsData } from './data/projects';
+import { assetUrl } from './utils/assets';
 import './App.css';
 
 let audioContext;
@@ -104,7 +105,7 @@ export default function App() {
           </motion.div>
           <motion.div className="hero-visual" initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8 }}>
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="profile-frame"><img src="/foto-perfil.jpg" alt="Marco Antonio" /></div>
+            <div className="profile-frame"><img src={assetUrl('/foto-perfil.jpg')} alt="Marco Antonio" /></div>
             <span className="float-tag tag-one">GAME DEV</span><span className="float-tag tag-two">3D</span>
           </motion.div>
         </section>
